@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Unreleased
+
+- CI checks the Gradle wrapper jar (`android/gradle/wrapper/gradle-wrapper.jar`, the one executable binary in the
+  repository) against Gradle's published checksums in its own first step, `gradle/actions/wrapper-validation`, before
+  anything runs it. That is the check OpenSSF Scorecard (Binary-Artifacts) looks for; `setup-gradle` validated the jar
+  before, but Scorecard does not count it.
+
 ## 2026-11-27: 0.4.0 — stricter checks for backup files and links
 
 Restoring a backup file is stricter. Entries that 0.3.1 turned into a different key, or into a key with a made-up
