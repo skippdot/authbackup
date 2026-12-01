@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Development dependency: `cross-spawn` (pulled in by ESLint) updated from 7.0.6 to 7.1.2 for
+  [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), command injection on Windows when
+  spawning batch files. It is not part of the extension, and CI runs on Linux and macOS; taken two days after
+  release, before the usual two-week wait, because it is a security fix.
 - CI checks the Gradle wrapper jar (`android/gradle/wrapper/gradle-wrapper.jar`, the one executable binary in the
   repository) against Gradle's published checksums in its own first step, `gradle/actions/wrapper-validation`, before
   anything runs it. That is the check OpenSSF Scorecard (Binary-Artifacts) looks for; `setup-gradle` validated the jar
