@@ -202,7 +202,9 @@ Every push and pull request to `main` runs in GitHub Actions (all actions are pi
   JS core writes: links, exports and backup files must read the same on a phone as in the browser.
 - **Android:** the Kotlin core in `android/core` runs the same vectors on the JVM; the app's unit tests, Android lint
   (every warning fails) and a debug build run in the same job. Locally, `android/build.sh ui` also runs the backup
-  cases on an emulator's own crypto provider and a walkthrough of the screens.
+  cases on an emulator's own crypto provider and a walkthrough of the screens. The Gradle wrapper jar, the one
+  executable binary in the repository, is checked against Gradle's published checksums on every push
+  (`.github/workflows/gradle-wrapper.yml`).
 - **Fuzzing:** property-based tests ([fast-check](https://fast-check.dev/)) feed random and malformed QR text,
   `otpauth://` links, Google Authenticator protobuf and vaults to the parsers. _Invariant: anything the extension
   accepts can show a code, anything else is rejected with an error; flipping any bit of a vault makes it unreadable._
