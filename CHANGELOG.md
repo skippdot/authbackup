@@ -7,9 +7,11 @@
   spawning batch files. It is not part of the extension, and CI runs on Linux and macOS; taken two days after
   release, before the usual two-week wait, because it is a security fix.
 - CI checks the Gradle wrapper jar (`android/gradle/wrapper/gradle-wrapper.jar`, the one executable binary in the
-  repository) against Gradle's published checksums in its own first step, `gradle/actions/wrapper-validation`, before
-  anything runs it. That is the check OpenSSF Scorecard (Binary-Artifacts) looks for; `setup-gradle` validated the jar
-  before, but Scorecard does not count it.
+  repository) against Gradle's published checksums with `gradle/actions/wrapper-validation`, in a workflow of its own
+  on Linux (`.github/workflows/gradle-wrapper.yml`, on every push and pull request). That is the check OpenSSF
+  Scorecard (Binary-Artifacts) looks for, and it counts only if that workflow succeeded on the latest commit of
+  `main`: as a step in `ci.yml` it failed whenever GitHub had no macOS runner for the iOS job. `setup-gradle` in
+  `ci.yml` still validates the jar too, but Scorecard does not count it.
 
 ## 2026-11-27: 0.4.0 — stricter checks for backup files and links
 
