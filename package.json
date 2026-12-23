@@ -23,7 +23,7 @@
     "fast-check": "^4.11.0",
     "globals": "^17.14.0",
     "jsqr": "^1.4.0",
-    "marked": "^18.3.0",
+    "marked": "^18.4.1",
     "playwright": "^1.65.0",
     "qrcode-generator": "^1.4.4"
   },
